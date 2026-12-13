@@ -24,9 +24,14 @@ npm run test:report      # Open the HTML report
 npm run build            # Type-check the project
 ```
 
-## Learn by changing the examples
+## Awesome Pizza E2E tests
 
-- `tests/learning.spec.ts` demonstrates navigation, assertions, locators, forms, and API requests.
-- `playwright.config.ts` configures the browser, base URL, traces, screenshots, and reports.
+- Start the Awesome Pizza app at `http://localhost:3000` before running the E2E suite.
+- Set `BASE_URL` to target another app instance, for example `$env:BASE_URL = "http://localhost:3001"`.
+- `tests/order-management.spec.ts` covers order creation, lookup persistence, delivery, and cancellation.
+- `tests/staff-access.spec.ts` covers protected-page access, login failure, successful login, and logout.
+- `tests/customer-experience.spec.ts` covers cart validation and lookup errors.
+- `tests/theme-persistence.spec.ts` covers theme persistence and records video evidence.
+- `tests/mobile-ordering.spec.ts` checks the ordering controls at a mobile viewport.
 
-Try changing a locator, adding a test, or deliberately changing an assertion, then run `npm test`.
+Order-management tests create two uniquely named orders per run and update them to delivered/canceled states. The app did not expose an order listing endpoint for cleanup during inspection.
